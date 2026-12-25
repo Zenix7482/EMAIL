@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Gmail Mini</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Почта<span>.</span></h1>
+      <button id="logout" type="button" class="secondary" hidden>Выйти</button>
+    </header>
+    <section class="card" id="login-card" aria-labelledby="login-title">
+      <h2 id="login-title">Подключить Gmail</h2>
+      <form id="login" method="post" autocomplete="off">
+        <label>Адрес Gmail
+          <input id="user" type="email" placeholder="you@gmail.com" required autocapitalize="off" spellcheck="false" maxlength="254">
+        </label>
+        <label>Пароль приложения
+          <input id="password" type="password" required autocapitalize="off" spellcheck="false" maxlength="32" aria-describedby="password-help">
+        </label>
+        <a id="password-help" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Создать пароль в Google</a>
+        <p id="login-status" class="status" role="status"></p>
+        <button id="connect" type="submit" disabled>Подключить</button>
+      </form>
+    </section>
+    <div id="mail" hidden>
+      <p class="account" id="account"></p>
+      <section class="card" aria-labelledby="inbox-title">
+        <div class="section-head">
+          <h2 id="inbox-title">Последнее входящее</h2>
+          <button id="refresh" type="button" class="secondary">Обновить</button>
+        </div>
+        <p id="inbox-status" class="status" role="status"></p>
+        <p id="empty">Входящих писем пока нет.</p>
+        <article id="message" hidden>
+          <h3 id="message-subject"></h3>
+          <p class="meta" id="message-sender"></p>
+          <p class="meta" id="message-date"></p>
+          <p class="body" id="message-body"></p>
+        </article>
+      </section>
+      <section class="card" aria-labelledby="compose-title">
+        <h2 id="compose-title">Новое письмо</h2>
+        <form id="compose" method="post" autocomplete="off">
+          <label>Кому
+            <input id="recipient" type="email" required placeholder="name@example.com" autocapitalize="off" spellcheck="false" maxlength="254">
+          </label>
+          <label>Тема <input id="subject" type="text" maxlength="200"></label>
+          <label>Сообщение <textarea id="body" rows="5" required maxlength="12000"></textarea></label>
+          <p id="send-status" class="status" role="status"></p>
+          <button id="send" type="submit">Отправить</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
